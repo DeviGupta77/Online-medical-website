@@ -1,0 +1,1134 @@
+ <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Form </title>
+    <link rel="stylesheet" href="stylep.css">
+
+</head>
+<body>
+    Hello Everyone!!!
+    <form action="/submit" method="post">
+        
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <br><br>
+    
+        
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <br><br>
+    
+        
+        <label>Gender:</label>
+        <input type="radio" id="male" name="gender" value="male">
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female">Female</label>
+        <br><br>
+        <input type="submit" value="Submit">
+      </form>
+    
+</body>
+</html>  -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book lab tests online with up to 70% discount. Home sample collection available. Get reports within 24-48 hours.">
+    <title>Lab Tests Online | Health Checkup Packages | Bloom Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #098996;
+            --primary-dark: #0b6e77;
+            --primary-light: #00b3b3;
+            --secondary-color: #ff9800;
+            --secondary-dark: #ff8f00;
+            --text-dark: #333;
+            --text-medium: #555;
+            --text-light: #777;
+            --bg-light: #f8f9fa;
+            --bg-lighter: #fff;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.2);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f8f9;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+    
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            padding: 0.8rem 2rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.25rem;
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+            margin-right: 0.75rem;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white;
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background-color: white;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            border: none;
+            font-size: 0.9rem;
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            color: white;
+            padding: 3rem 0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            transition: var(--transition);
+        }
+        
+        .hero-section:hover::before {
+            transform: rotate(45deg) translateY(-20px);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title span {
+            color: #ffeb3b;
+        }
+        
+        .discount-badge {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .coupon-code {
+            background: white;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-radius: 50px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* Form Section */
+        .form-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .form-control {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 179, 179, 0.2);
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 4rem 0;
+            background-color: var(--bg-lighter);
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            height: 100%;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: rotate(15deg) scale(1.1);
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+        }
+        
+        /* Test Cards Section */
+        .test-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .test-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .test-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .test-card span {
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+        
+        /* Health Packages */
+        .packages-section {
+            padding: 4rem 0;
+            background: url('https://img.freepik.com/free-vector/abstract-medical-wallpaper-template-design_53876-61802.jpg') center/cover;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        .packages-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .package-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            margin-bottom: 2rem;
+            height: 100%;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .package-header {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .package-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        
+        .package-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            text-decoration: line-through;
+            opacity: 0.8;
+            margin-left: 0.5rem;
+        }
+        
+        .package-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .package-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .package-features i {
+            color: var(--primary-color);
+            margin-right: 0.75rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #f8f9fa, #e9f5f5);
+            padding: 3rem 0 0;
+            color: var(--text-dark);
+        }
+        
+        .footer h3 {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer ul li a {
+            color: var(--text-medium);
+            transition: var(--transition);
+        }
+        
+        .footer ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .footer .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .footer .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            color: var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .footer .social-links a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+        
+        .payment-methods img {
+            height: 30px;
+            margin: 0 5px;
+            filter: grayscale(100%);
+            transition: var(--transition);
+        }
+        
+        .payment-methods img:hover {
+            filter: grayscale(0);
+        }
+        
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--secondary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .floating-cta:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease forwards;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .discount-badge {
+                font-size: 1.75rem;
+            }
+            
+            .navbar-brand {
+                margin-right: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.8rem 1rem;
+            }
+            
+            .hero-section, .form-section {
+                border-radius: 0;
+            }
+            
+            .hero-title {
+                font-size: 1.75rem;
+            }
+            
+            .feature-card, .package-card, .testimonial-card {
+                margin-bottom: 1.5rem;
+            }
+            
+            .test-cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.5rem;
+            }
+            
+            .discount-badge {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .test-cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 0.75rem;
+            }
+            
+            .footer {
+                text-align: center;
+            }
+            
+            .footer h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://via.placeholder.com/40x40" alt="Bloom Healthcare Logo">
+                Bloom Healthcare
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li> 
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Lab Tests</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Health Packages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search tests..." class="form-control">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </div>
+                    <a href="#" class="btn btn-outline me-2 d-none d-md-inline-block">Login</a>
+                    <a href="#" class="btn btn-secondary cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>    
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row g-4">
+            <!-- Hero/Offer Section -->
+            <div class="col-lg-7">
+                <div class="hero-section h-100 slide-in-left">
+                    <div class="hero-content p-4 p-md-5">
+                        <h1 class="hero-title"><span>Little</span> Health Check. <span>Big</span> Difference.</h1>
+                        <p class="lead">Book a lab test & get</p>
+                        <p class="discount-badge">Flat ₹700 OFF</p>
+                        <p class="coupon-code">Use Code: EXTRA700</p>
+                        <a href="#" class="btn btn-secondary btn-lg mt-3">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Booking Form -->
+            <div class="col-lg-5">
+                <div class="form-section h-100 slide-in-right">
+                    <h3 class="text-center mb-4">Book Your Test</h3>
+                    <form>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" class="form-control" placeholder="Mobile Number" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Pincode" required>
+                        </div>
+                        <div class="mb-3">
+                            <select class="form-control">
+                                <option>Select Package</option>
+                                <option>Vital Health Pack</option>
+                                <option>Male Package</option>
+                                <option>Female Package</option>
+                                <option>Basic Allergy Package</option>
+                                <option>Immunity Care Check</option>
+                                <option>Diabetic Check</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <select class="form-control">
+                                <option>Select Test</option>
+                                <option>Complete Body Test</option>
+                                <option>Liver Profile</option>
+                                <option>Thyroid Profile</option>
+                                <option>Diabetes</option>
+                                <option>Vitamin</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">How It Works</h2>
+                <p class="lead">Simple steps to get your tests done</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4 fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h4>Book Your Test</h4>
+                        <p>Choose from 1000+ tests and health packages. Book online in just 2 minutes.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 fade-in delay-1">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>Sample Collection</h4>
+                        <p>Our certified phlebotomist will visit your home for sample collection.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 fade-in delay-2">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <h4>Get Reports</h4>
+                        <p>Receive digital reports within 24-48 hours on your email and app.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test Categories -->
+    <section class="categories-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Popular Tests</h2>
+                <p class="lead">Comprehensive range of diagnostic tests</p>
+            </div>
+            
+            <div class="test-cards-container">
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Full Body Checkup"></div>
+                    <span>Full Body Checkup</span>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Diabetes"></div>
+                    <span>Diabetes</span>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Women's Health"></div>
+                    <span>Women's Health</span>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Thyroid"></div>
+                    <span>Thyroid</span>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Vitamin"></div>
+                    <span>Vitamin</span>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Blood Studies"></div>
+                    <span>Blood Studies</span>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Heart"></div>
+                    <span>Heart</span>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Kidney"></div>
+                    <span>Kidney</span>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Liver"></div>
+                    <span>Liver</span>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon"><img src="https://via.placeholder.com/50x50" alt="Hairfall"></div>
+                    <span>Hairfall</span>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-outline">View All Tests</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Packages -->
+    <section class="packages-section py-5">
+        <div class="container position-relative">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Health Packages</h2>
+                <p class="lead">Comprehensive health checkups at affordable prices</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4 fade-in">
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>Basic Health Check</h3>
+                            <div class="package-price">₹999 <span>₹1499</span></div>
+                            <p>Essential health screening</p>
+                        </div>
+                        <div class="package-body p-4">
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> Complete Blood Count</li>
+                                <li><i class="fas fa-check"></i> Diabetes Screening</li>
+                                <li><i class="fas fa-check"></i> Lipid Profile</li>
+                                <li><i class="fas fa-check"></i> Liver Function Test</li>
+                                <li><i class="fas fa-check"></i> Kidney Function Test</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary w-100">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 fade-in delay-1">
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>Advanced Full Body</h3>
+                            <div class="package-price">₹2499 <span>₹3499</span></div>
+                            <p>Comprehensive health assessment</p>
+                        </div>
+                        <div class="package-body p-4">
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> All Basic Tests</li>
+                                <li><i class="fas fa-check"></i> Thyroid Profile</li>
+                                <li><i class="fas fa-check"></i> Vitamin D & B12</li>
+                                <li><i class="fas fa-check"></i> Cardiac Risk Markers</li>
+                                <li><i class="fas fa-check"></i> Iron Studies</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary w-100">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 fade-in delay-2">
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>Executive Health</h3>
+                            <div class="package-price">₹4999 <span>₹6999</span></div>
+                            <p>Premium complete checkup</p>
+                        </div>
+                        <div class="package-body p-4">
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> All Advanced Tests</li>
+                                <li><i class="fas fa-check"></i> Cancer Markers</li>
+                                <li><i class="fas fa-check"></i> Hormonal Profile</li>
+                                <li><i class="fas fa-check"></i> Bone Health</li>
+                                <li><i class="fas fa-check"></i> Doctor Consultation</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary w-100">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Why Choose Bloom Healthcare?</h2>
+                <p class="lead">We provide the best lab testing experience with these benefits</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6 fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>Home Collection</h4>
+                        <p>Free sample collection from your home or office at your preferred time</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 fade-in delay-1">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Fast Reports</h4>
+                        <p>Get test reports within 24-48 hours on email, app and web</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 fade-in delay-2">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h4>Affordable Pricing</h4>
+                        <p>Up to 70% discount compared to standard lab prices</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 fade-in delay-1">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>Expert Doctors</h4>
+                        <p>Free doctor consultation for abnormal reports</p>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2 class="mb-4">Ready to Book Your Test?</h2>
+            <p class="lead mb-4">Get started with your health checkup today</p>
+            <a href="#" class="btn btn-light btn-lg me-3">Book Now</a>
+            <a href="#" class="btn btn-outline-light btn-lg">Call Us: 1800-123-4567</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h3>COMPANY</h3>
+                    <ul>
+                        <li><a href="#">About Bloom HealthCare</a></li>
+                        <li><a href="#">Customers Review</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h3>OUR POLICIES</h3>
+                    <ul>
+                        <li><a href="#">Terms and Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Shipping and Delivery Policy</a></li>
+                        <li><a href="#">Return, Refund and Cancellation Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h3>SERVICES</h3>
+                    <ul>
+                        <li><a href="#">Online Doctor Consultation</a></li>
+                        <li><a href="#">Medicine Delivery</a></li>
+                        <li><a href="#">Health Packages</a></li>
+                        <li><a href="#">Lab Tests at Home</a></li>
+                        <li><a href="#">Health Records</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h3>CONTACT US</h3>
+                    <ul>
+                        <li><a href="tel:+919876543210"><i class="fas fa-phone-alt me-2"></i> +91 9876543210</a></li>
+                        <li><a href="mailto:support@bloomhealthcare.com"><i class="fas fa-envelope me-2"></i> support@bloomhealthcare.com</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt me-2"></i> 123 Health Street, Mumbai, India</a></li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab
+                            
+Copy
+<a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+<a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="footer-bottom">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+<p class="mb-0">&copy; 2023 Bloom Healthcare. All Rights Reserved.</p>
+</div>
+<div class="col-md-6 text-center text-md-end">
+<div class="payment-methods">
+    <img src="https://via.placeholder.com/40x25" alt="Visa">
+    <img src="https://via.placeholder.com/40x25" alt="Mastercard">
+    <img src="https://via.placeholder.com/40x25" alt="PayPal">
+    <img src="https://via.placeholder.com/40x25" alt="UPI">
+    <img src="https://via.placeholder.com/40x25" alt="Net Banking">
+</div>
+</div>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- Floating CTA -->
+<div class="floating-cta">
+<i class="fas fa-phone-alt"></i>
+</div>
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

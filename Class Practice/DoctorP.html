@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<style>
+
+    * {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s ease-in-out;
+}
+
+body {
+    background: #f4f4f4;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 6%;
+    background: linear-gradient(to right, #70c6ef, #28a58c);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.header .logo img {
+    height: 60px;
+}
+
+.headbar a {
+    font-size: 1.2rem;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.headbar a:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.menubtn button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: white;
+    background: #ff7b54;
+    border: none;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.menubtn button:hover {
+    background: #e86a4e;
+}
+
+.container {
+    text-align: center;
+    padding: 100px 20px 20px;
+}
+
+.box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.box img {
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.box h1 {
+    font-size: 1.5rem;
+    margin: 10px 0;
+    color: #333;
+}
+
+.box p {
+    font-size: 1rem;
+    color: #666;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: white;
+    background: #28a58c;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #1a8072;
+} 
+
+.footer {
+    background: linear-gradient(to bottom, #ffffff, #d9f2f2);
+     padding: 40px 80px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+ .footer-column {
+    flex: 1;
+    min-width: 100px;
+    margin-bottom: 20px;
+} 
+.footer-column h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+ .footer-column li {
+    list-style: none;
+    padding: 0;
+} 
+.footer-column ul li {
+    margin-bottom: 8px;
+}
+.footer-column ul li a {
+    text-decoration: none;
+    color: #000;
+}
+
+.payment-partners img {
+    height: 30px;
+   
+    margin-right: 10px;
+}
+.app-links img {
+    height: 40px;
+    margin-right: 10px;
+} 
+</style>
+
+
+        
+
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="../images/Medical.png" alt="Medical Logo">
+        </a>
+        <span class="name">Bloom Healthcare</span>
+        <nav class="headbar">
+            <a href="#">Home</a>
+            <a href="../Project Html/Categories.html">Categories</a>
+            <a href="../Project Html/signup.html">Sign Up</a>
+            <a href="../Project Html/Login.html">Login</a>
+            <a href="../Project Html/Service.html">Service</a>
+            <a href="../Project Html/AboutUs.html">About</a>
+        </nav>
+        <div class="menubtn">
+            <button>Helpline</button>
+        </div>
+    </header>
+    
+    <section class="container">
+        <h1 class="heading">TOP SPECIALISTS</h1>
+        <hr>
+        <div class="box-container">
+            <div class="box"><img src="../images/Derma1.jpg"><h1>Nephrology</h1><p>Specialists for kidney-related disorders.</p><a href="#" class="btn">Read More...</a></div>
+            <div class="box"><img src="../images/Derma2.jpg"><h1>Endocrinology</h1><p>Specialists for hormonal imbalances.</p><a href="#" class="btn">Read More...</a></div>
+            <div class="box"><img src="../images/Derma3.jpg"><h1>Oncology</h1><p>Specialists for cancer treatment.</p><a href="#" class="btn">Read More...</a></div>
+            <div class="box"><img src="../images/Derma4.jpg"><h1>Pulmonology</h1><p>Specialists for lung and respiratory diseases.</p><a href="#" class="btn">Read More...</a></div>
+        </div>
+    </section>
+    
+    <section class="container">
+        <h1 class="heading">OTHER SPECIALISTS</h1>
+        <hr>
+        <div class="box-container">
+            <div class="box"><img src="../images/Doctor11.jpg"><h1>Physiotherapist</h1><p>Specialists for improving physical fitness.</p><a href="#" class="btn">Read More...</a></div>
+            <div class="box"><img src="../images/Doctor12.jpg"><h1>radiologist</h1><p>specializes in diagnosing and treating diseases</p><a href="#" class="btn">Read More...</a></div>
+            <div class="box"><img src="../images/Doctor2.jpg"><h1>Gynaecology</h1><p>specializes in the health of the female reproductive system</p><a href="#" class="btn">Read More...</a></div>
+            <div class="box"><img src="../images/Doctor13.jpg"><h1>Urology</h1><p>Specialists for urinary tract disorders.</p><a href="#" class="btn">Read More...</a></div>
+            <div class="box"><img src="../images/Doctor1.jpg"><h1>Dermatology</h1><p>Specialists for skin-related issues.</p><a href="#" class="btn">Read More...</a></div>
+        </div>
+    </section>
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="footer-column">
+            <h3>COMPANY</h3>
+            <ul>
+                <li><a href="#">About Bloom HealthCare</a></li>
+                <li><a href="#">Customers Review</a></li>
+                 <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>OUR POLICIES</h3>
+            <ul>
+                <li><a href="#">Terms and Conditions</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Fees and Payments Policy</a></li>
+                <li><a href="#">Shipping and Delivery Policy</a></li>
+                <li><a href="#">Return, Refund and Cancellation Policy</a></li>
+           
+            </ul>
+        </div>
+        
+        
+        <div class="footer-column" style="text-align: center; padding: 20px;">
+            <h3>Social Network</h3>
+             <ul>
+                
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">LinkedIn</a></li>
+                <li><a href="#">Instagram</a></li>
+                
+            </ul> 
+            
+            <img src="../images/facebook.png" alt="Facebook" style="height: 35px; ">
+            <img src="../images/Instagram.png" alt="Instagram"  style="height: 35px;">
+            <img src="../images/Linkedin.png" alt="LinkedIn"  style="height: 35px;">
+            <img src="https://img.icons8.com/?size=160&id=k4jADXhS5U1t&format=png" alt="TeleGram"  style="height: 35px;">
+            <img src="https://img.icons8.com/?size=100&id=phOKFKYpe00C&format=png" alt="Twitter"  style="height: 35px;">
+            <img src="https://img.icons8.com/?size=100&id=AS2a6aA9BwK3&format=png" alt="Threads"  style="height: 35px;">
+        </div>
+        
+    </footer>
+    <div class="payment-partners" style="text-align: center; padding: 20px;">
+        <img src="https://img.icons8.com/?size=96&id=d3FdjviJ7gNe&format=png" alt="Google Pay">
+        <img src="../images/PhonePe.png" alt="PhonePe">
+        <img src="https://img.icons8.com/?size=96&id=68067&format=png" alt="Paytm">
+        <img src="../images/Rupay.png" alt="RuPay">
+        <img src="../images/Mastercard.png" alt="Mastercard">
+    </div>
+</body>
+</html> 

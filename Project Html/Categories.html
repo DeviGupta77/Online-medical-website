@@ -1,0 +1,814 @@
+   <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+       
+        :root {
+            --primary-color: #02778f;
+            --secondary-color: #ffcc00;
+            --background-color: #f0fbfc;
+            --text-color: #333;
+            --white: #fff;
+            --hover-color: #1bc8db;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        /* Navbar */
+        nav {
+            background-color: var(--primary-color);
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand img {
+            height: 60px;
+            width: 60px;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-link {
+            color: var(--white);
+            font-weight: 500;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .dropdown-menu {
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-item {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--hover-color);
+            color: var(--white);
+        }
+
+        /* Header */
+        .headerc {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+         .search-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .search-bar input {
+            width: 50%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-bar i {
+            margin-left: -40px;
+            color: var(--primary-color);
+            cursor: pointer;
+        } 
+
+        /* Services Section */
+        .services {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+  /* Product Section */
+.product-section {
+    margin: 40px auto;
+    width: 90%;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+    gap: 20px; /* Space between cards */
+    padding: 20px 0;
+}
+
+.product-card {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensures consistent height */
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.product-card img {
+    width: 100%; /* Make images responsive */
+    height: 150px; /* Fixed height for images */
+    object-fit: cover; /* Ensures images scale proportionally */
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.1);
+}
+
+.product-card p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+.product-card:hover p {
+    color: var(--primary-color);
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+.product-price del {
+    font-size: 14px;
+    color: #999;
+    margin-left: 5px;
+}
+
+.product-discount {
+    font-size: 14px;
+    color: #ff5722;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.add-button {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.add-button:hover {
+    background: var(--hover-color);
+    transform: scale(1.05);
+}
+
+/* Hot Deal Badge */
+.hot-deal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ff5722;
+    color: var(--white);
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    to {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .product-container {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Adjust for smaller screens */
+    }
+
+    .product-card img {
+        height: 120px; 
+    }
+
+    .product-card p {
+        font-size: 12px;
+    }
+
+    .product-price {
+        font-size: 16px;
+    }
+
+    .product-price del {
+        font-size: 12px;
+    }
+
+    .product-discount {
+        font-size: 12px;
+    }
+
+    .add-button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+        /* Footer */
+        .footer {
+    background: linear-gradient(to bottom, #ffffff 0%, #d9f2f2 100%);
+    padding: 60px 0 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-column h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-column h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: var(--secondary-color);
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: #555;
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-column ul li a:hover {
+    color: var(--secondary-color);
+    padding-left: 5px;
+}
+
+.footer-column ul li a i {
+    font-size: 0.8rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    color: var(--primary-color);
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.social-links a:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.payment-partners {
+    text-align: center;
+    padding: 30px 20px;
+    background: white;
+    margin-top: 40px;
+}
+
+.payment-partners h3 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.payment-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.payment-icons img {
+    height: 30px;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.payment-icons img:hover {
+    filter: grayscale(0);
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+.copyright {
+    text-align: center;
+    padding: 20px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+
+@media (max-width: 992px) {
+    .header {
+        padding: 10px 3%;
+    }
+    
+    .headbar {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 80%;
+        height: calc(100vh - 80px);
+        background: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 30px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        transition: var(--transition);
+        z-index: 999;
+    }
+    
+    .headbar.active {
+        left: 0;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .search-cart {
+        margin-left: auto;
+        margin-right: 15px;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .section-title h2 {
+        font-size: 1.5rem;
+    }
+    
+    .testimonial-card {
+        padding: 30px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 350px;
+        margin-top: 70px;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title h2 {
+        font-size: 1.5rem;
+    }
+    
+    .testimonial-card {
+        padding: 25px;
+    }
+    
+    .testimonial-nav {
+        display: none;
+    }
+    
+    .consultation-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .header {
+        height: 70px;
+    }
+    
+    .logo img {
+        height: 50px;
+        width: 50px;
+    }
+    
+    .name {
+        font-size: 1.2rem;
+    }
+    
+    .hero {
+        height: 300px;
+    }
+    
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .hero-btn {
+        padding: 10px 20px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-actions {
+        flex-direction: column;
+    }
+    
+    .testimonial-card {
+        padding: 20px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="../images/Medical.png" alt="Logo">
+            </a>
+            <span class="name">Bloom Healthcare</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="../Project Html/Home.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+                            <li><a class="dropdown-item" href="../Project Html/Doctor.html">Doctor</a></li>
+                            <li><a class="dropdown-item" href="../Project Html/Medicine.html">Medicine</a></li>
+                            <li><a class="dropdown-item" href="../Project Html/Lab.html">Tests</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Project Html/Login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Project Html/Service.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../Project Html/AboutUs.html">About</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <!-- <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"> -->
+                    <a href="../Project Html/signup.html" class="btn btn-outline-success btn-sm px-3">SIGN UP</a>
+                </form>
+            </div>
+        </div>
+    </nav> 
+
+    <!-- Header -->
+    <header class="headerc">
+        <h1>Buy Medicines and Essentials</h1>
+        <div class="search-bar">
+            <input type="text" placeholder="Search Medicines">
+            <i class="fas fa-search"></i>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="service-card pharmacy">
+            <p>Pharmacy Near Me</p>
+            <span>FIND STORE</span>
+        </div>
+        <div class="service-card discount">
+            <p>Get 15% off on Medicines</p>
+            <span>UPLOAD NOW</span>
+        </div>
+        <div class="service-card hospital">
+            <p>Hospital Visit</p>
+            <span>PRE-BOOK</span>
+        </div>
+        <div class="service-card video">
+            <p>Video Consult</p>
+            <span>IN 15 MIN</span>
+        </div>
+        <div class="service-card lab">
+            <p>Lab Tests</p>
+            <span>AT HOME</span>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <h2>Minimum 50 Percent Off</h2>
+        <div class="product-container">
+            <!-- Product Cards -->
+            <div class="product-card">
+                <img src="../images/Nivea.jpg" alt="Nivea Shower Gel">
+                <p>Nivea Fresh Powerfruit Shower Gel, 250 ml</p>
+                <p class="product-price">₹125  <span class="product-discount">50% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Fair and Handaome.jpg" alt="Fair & Handsome Face Wash">
+                <p>Fair & Handsome Nature First Radiance Face Wash</p>
+                <p class="product-price">₹114.5  <span class="product-discount">50% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Meswak.jpg" alt="Dabur Meswak Toothpaste">
+                <p>Dabur Meswak Complete Tooth & Gum Care</p>
+                <p class="product-price">₹70  <span class="product-discount">50% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Apple cider Vinegar.jpg" alt="Apple Cider Vinegar">
+                <p>Apple Cider Vinegar for Weight Loss</p>
+                <p class="product-price">₹199 <span class="product-discount">50% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/BC21.jpg" alt="BC21">
+                <p>BC21 Immunity Booster</p>
+                <p class="product-price">₹299  <span class="product-discount">50% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Dabur Honitus.jpg" alt="Dabur Honitus">
+                <p>Dabur Honitus Cough Syrup</p>
+                <p class="product-price">₹99 <span class="product-discount">50% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Dabur Janma.webp" alt="Dabur Janma">
+                <p>Dabur Janma Ghunti for Babies</p>
+                <p class="product-price">₹149 <span class="product-discount">50% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Vatika.webp" alt="Vatika Hair Oil">
+                <p>Vatika Naturals Hair Oil</p>
+                <p class="product-price">₹379  <span class="product-discount">68% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Vicco.webp" alt="Vicco Turmeric Cream">
+                <p>Vicco Turmeric Ayurvedic Cream</p>
+                <p class="product-price">₹360  <span class="product-discount">75% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/V-wash.jpg" alt="V-wash">
+                <p>V-wash Intimate Hygiene Wash</p>
+                <p class="product-price">₹626  <span class="product-discount">43% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Fem.webp" alt="Fem Bleaching Cream">
+                <p>Fem Fairness Bleach Cream</p>
+                <p class="product-price">₹224  <span class="product-discount">82% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Lactogen.jpg" alt="Lactogen Baby Formula">
+                <p>Lactogen Infant Formula</p>
+                <p class="product-price">₹194  <span class="product-discount">87% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Whisper.avif" alt="Whisper Sanitary Pads">
+                <p>Whisper Ultra Clean Sanitary Pads</p>
+                <p class="product-price">₹214 <span class="product-discount">85% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Stayfree.jpg" alt="Stayfree Sanitary Pads">
+                <p>Stayfree Secure Sanitary Pads</p>
+                <p class="product-price">₹313  <span class="product-discount">72% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+            <div class="product-card">
+                <img src="../images/Pampers.jpg" alt="Pampers Diapers">
+                <p>Pampers Premium Care Diapers</p>
+                <p class="product-price">₹164  <span class="product-discount">67% off</span></p>
+                <button class="add-button">ADD</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- Company Column -->
+            <div class="footer-column">
+                <h3>COMPANY</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> About Bloom HealthCare</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Customers Review</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                </ul>
+            </div>
+            
+            <!-- Policies Column -->
+            <div class="footer-column">
+                <h3>OUR POLICIES</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms and Conditions</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping and Delivery Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Return, Refund and Cancellation Policy</a></li>
+                </ul>
+            </div>
+            
+            <!-- Services Column -->
+            <div class="footer-column">
+                <h3>SERVICES</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Online Doctor Consultation</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Medicine Delivery</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Health Packages</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Lab Tests at Home</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Health Records</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Column -->
+            <div class="footer-column">
+                <h3>CONTACT US</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-phone-alt"></i> +91 9876543210</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> support@bloomhealthcare.com</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Health Street, Mumbai, India</a></li>
+                </ul>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Partners -->
+        <div class="payment-partners">
+            <h3>We Accept</h3>
+            <div class="payment-icons">
+                <img src="https://img.icons8.com/color/48/000000/google-pay.png" alt="Google Pay">
+                <img src="https://img.icons8.com/color/48/000000/phonepe.png" alt="PhonePe">
+                <img src="https://img.icons8.com/color/48/000000/paytm.png" alt="Paytm">
+                <img src="https://img.icons8.com/color/48/000000/rupay.png" alt="RuPay">
+                <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+               
+            </div>
+        </div>
+        
+        <!-- Copyright -->
+        <div class="copyright">
+            <p>&copy; 2023 Bloom Healthcare. All Rights Reserved.</p>
+        </div>
+    </footer>
+   
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
+
+ 
+
+
+
+
+ 

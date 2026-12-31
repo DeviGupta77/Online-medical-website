@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedLife Pharmacy | Your Health, Our Priority</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --success: #198754;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #0dcaf0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --med-blue: #2a7cc7;
+            --med-green: #28a745;
+            --pharma-blue: #1a73e8;
+            --pharma-light: #e8f4f8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #f9f9f9;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(135deg, var(--pharma-blue), #0d47a1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white !important;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s;
+            padding: 8px 15px !important;
+            border-radius: 4px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .navbar-toggler {
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.95%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        /* Hero Slider */
+        .hero-slider {
+            margin-top: 76px;
+        }
+        
+        .carousel-item {
+            height: 85vh;
+            min-height: 500px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .carousel-item:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1;
+        }
+        
+        .carousel-caption {
+            z-index: 2;
+            bottom: 30%;
+        }
+        
+        .carousel-caption h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            margin-bottom: 1.5rem;
+        }
+        
+        .carousel-caption p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn-hero {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        /* Section Styling */
+        .section-title {
+            position: relative;
+            margin-bottom: 45px;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--pharma-blue);
+            border-radius: 2px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--pharma-light);
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+            border: none;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--pharma-blue), #0d47a1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 32px;
+        }
+        
+        /* Products Section */
+        .product-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+        }
+        
+        .product-img img {
+            max-height: 180px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .product-price {
+            font-weight: 700;
+            color: var(--pharma-blue);
+            font-size: 1.25rem;
+        }
+        
+        .product-old-price {
+            text-decoration: line-through;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+        
+        /* Categories Section */
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+            text-align: center;
+            padding: 30px 20px;
+            border: none;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, var(--pharma-blue), #0d47a1);
+            color: white;
+        }
+        
+        .category-card:hover .category-icon {
+            background: white;
+            color: var(--pharma-blue);
+        }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--pharma-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--pharma-blue);
+            font-size: 28px;
+            transition: all 0.3s;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--pharma-light);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+        }
+        
+        .testimonial-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-rating {
+            color: var(--warning);
+            margin-bottom: 15px;
+        }
+        
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(rgba(26, 115, 232, 0.9), rgba(13, 71, 161, 0.9)), url('https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1f28, #0d1117);
+            color: rgba(255, 255, 255, 0.8);
+            padding-top: 80px;
+        }
+        
+        .footer-title {
+            color: white;
+            font-size: 1.25rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--pharma-blue);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            color: var(--pharma-blue);
+            margin-right: 10px;
+            margin-top: 5px;
+            font-size: 18px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--pharma-blue);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            background: rgba(0,0,0,0.2);
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .carousel-caption h2 {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-caption p {
+                font-size: 1rem;
+            }
+            
+            .section-padding {
+                padding: 70px 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .carousel-caption h2 {
+                font-size: 2rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .carousel-caption h2 {
+                font-size: 1.5rem;
+            }
+            
+            .carousel-caption p {
+                font-size: 0.9rem;
+            }
+            
+            .btn-hero {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-heartbeat"></i>
+                MedLife Pharmacy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Prescriptions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Healthcare</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-outline-light rounded-pill" href="#">
+                            <i class="fas fa-shopping-cart me-1"></i> Cart
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+        <div id="mainSlider" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                    <div class="carousel-caption">
+                        <h2>Your Health, Our Priority</h2>
+                        <p>Discover a wide range of genuine medicines, healthcare products, and wellness solutions at affordable prices.</p>
+                        <a href="#" class="btn btn-primary btn-hero">Shop Now</a>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');">
+                    <div class="carousel-caption">
+                        <h2>Expert Pharmacists Always Available</h2>
+                        <p>Get free medical advice from our qualified pharmacists for any health concerns.</p>
+                        <a href="#" class="btn btn-primary btn-hero">Consult Now</a>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1631549916768-411b5d4a19d0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2079&q=80');">
+                    <div class="carousel-caption">
+                        <h2>Home Delivery Service</h2>
+                        <p>Get your medicines delivered to your doorstep with our fast and reliable service.</p>
+                        <a href="#" class="btn btn-primary btn-hero">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#mainSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#mainSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center mb-5">
+                    <h2 class="section-title">Our Services</h2>
+                    <p class="text-muted">Comprehensive healthcare solutions for all your needs</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="service-card card h-100 text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-prescription-bottle-alt"></i>
+                        </div>
+                        <h4>Prescription Medicine</h4>
+                        <p>Get authentic prescription medications with expert advice from our pharmacists.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card card h-100 text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>Free Home Delivery</h4>
+                        <p>Convenient doorstep delivery for all your medical needs with no extra charges.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card card h-100 text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>Pharmacist Consultation</h4>
+                        <p>Free consultation with our expert pharmacists for any health-related queries.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card card h-100 text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h4>Health Checkups</h4>
+                        <p>Regular health monitoring with our advanced diagnostic equipment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card card h-100 text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-first-aid"></i>
+                        </div>
+                        <h4>First Aid Supplies</h4>
+                        <p>Complete range of first aid kits and emergency medical supplies.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-card card h-100 text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-capsules"></i>
+                        </div>
+                        <h4>OTC Medicines</h4>
+                        <p>Wide selection of over-the-counter medications for common ailments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center mb-5">
+                    <h2 class="section-title">Featured Products</h2>
+                    <p class="text-muted">Top quality healthcare products at best prices</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="product-card card h-100">
+                        <div class="product-img p-3">
+                            <img src="https://www.netmeds.com/images/product-v1/600x600/909012/everherb_karela_jamun_juice_1_l_0_0.jpg" alt="Product">
+                            <span class="product-badge badge bg-danger">Sale</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Karela Jamun Juice</h5>
+                            <p class="text-muted small">For Diabetes Control - 1L</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="product-price">$12.99 <span class="product-old-price">$15.99</span></div>
+                                <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="product-card card h-100">
+                        <div class="product-img p-3">
+                            <img src="https://www.netmeds.com/images/product-v1/600x600/852940/supradyn_daily_multivitamin_tablets_30s_0.jpg" alt="Product">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Multivitamin Tablets</h5>
+                            <p class="text-muted small">Complete Nutrition - 30 Tablets</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="product-price">$8.49</div>
+                                <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="product-card card h-100">
+                        <div class="product-img p-3">
+                            <img src="https://www.netmeds.com/images/product-v1/600x600/424461/dettol_antiseptic_liquid_bottle_550ml_0_1.jpg" alt="Product">
+                            <span class="product-badge badge bg-success">New</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Antiseptic Liquid</h5>
+                            <p class="text-muted small">For First Aid & Hygiene - 550ml</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="product-price">$5.99</div>
+                                <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="product-card card h-100">
+                        <div class="product-img p-3">
+                            <img src="https://www.netmeds.com/images/product-v1/600x600/859002/accu_check_active_test_strips_50s_0_1.jpg" alt="Product">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">Glucose Test Strips</h5>
+                            <p class="text-muted small">For Diabetes Monitoring - 50 Strips</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="product-price">$22.75</div>
+                                <button class="btn btn-sm btn-outline-primary">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-primary px-5 py-3">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section class="categories section-padding bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center mb-5">
+                    <h2 class="section-title">Shop By Category</h2>
+                    <p class="text-muted">Browse our extensive range of healthcare categories</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-capsules"></i>
+                        </div>
+                        <h5>Medicines</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h5>Wellness</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <h5>Baby Care</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-pump-medical"></i>
+                        </div>
+                        <h5>Personal Care</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h5>Eye Care</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-teeth"></i>
+                        </div>
+                        <h5>Oral Care</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <h5>Nutrition</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-first-aid"></i>
+                        </div>
+                        <h5>First Aid</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h5>Healthcare Devices</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-prescription-bottle-alt"></i>
+                        </div>
+                        <h5>Ayurvedic</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <h5>Diabetic Care</h5>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="category-card card">
+                        <div class="category-icon">
+                            <i class="fas fa-allergies"></i>
+                        </div>
+                        <h5>Allergy Care</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center mb-5">
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="text-muted">Read testimonials from our satisfied customers</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-img">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Customer">
+                        </div>
+                        <h5 class="text-center">Sarah Johnson</h5>
+                        <div class="testimonial-rating text-center">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-center">"MedLife Pharmacy has been my go-to for all medical needs. Their home delivery service is prompt and reliable. Highly recommended!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer">
+                        </div>
+                        <h5 class="text-center">Robert Chen</h5>
+                        <div class="testimonial-rating text-center">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="text-center">"The pharmacists here are extremely knowledgeable. They helped me understand my medication better and suggested alternatives that saved me money."</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-img">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Customer">
+                        </div>
+                        <h5 class="text-center">Maria Garcia</h5>
+                        <div class="testimonial-rating text-center">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-center">"I've been using MedLife for my family's medical needs for over 2 years. Their service is exceptional and prices are very competitive."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto text-center">
+                    <h2 class="mb-4">Get 15% Off Your First Order</h2>
+                    <p class="mb-5">Subscribe to our newsletter and receive a special discount on your first purchase</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control form-control-lg" placeholder="Your Email Address">
+                        <button class="btn btn-light btn-lg px-4" type="button">Subscribe</button>
+                    </div>
+                    <small class="text-white-50">By subscribing, you agree to receive marketing emails from MedLife Pharmacy.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <h3 class="footer-title">MedLife Pharmacy</h3>
+                    <p class="mb-4">Your trusted healthcare partner providing quality medicines and healthcare products with expert advice and convenient services.</p>
+                    <div class="social-links d-flex">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="footer-title">Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Prescription Medicines</a></li>
+                        <li><a href="#">Over-the-Counter (OTC)</a></li>
+                        <li><a href="#">Health & Wellness</a></li>
+                        <li><a href="#">Personal Care</a></li>
+                        <li><a href="#">Baby Care</a></li>
+                        <li><a href="#">Healthcare Devices</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Health Street, Medical District, City 10001</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@medlifepharmacy.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Sat: 8:00 AM - 10:00 PM<br>Sun: 9:00 AM - 8:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <p class="mb-0">&copy; 2023 MedLife Pharmacy. All Rights Reserved.</p>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <img src="https://via.placeholder.com/300x50?text=Payment+Methods" alt="Payment Methods" class="img-fluid" style="max-height: 30px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize carousel
+        document.addEventListener('DOMContentLoaded', function() {
+            const myCarousel = new bootstrap.Carousel(document.getElementById('mainSlider'), {
+                interval: 5000,
+                wrap: true
+            });
+            
+            // Add animation to elements when scrolled into view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            document.querySelectorAll('.service-card, .product-card, .category-card, .testimonial-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2010 @@
+ <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style> 
+   
+
+
+ * {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+body {
+    background: #fff;
+}
+
+.header {
+    height: 70px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 6%;
+    background: #adeff2;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+    height: 75px;
+    width: 75px;
+}
+
+.name {
+    font-family: "Concert One", serif;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #056272;
+}
+
+.headbar a {
+    font-size: 1.2rem;
+    padding: 0.5rem 1rem;
+    color: #192231;
+    margin: 0 10px;
+}
+
+.headbar a:hover {
+    color: #1e363f;
+    background: linear-gradient(120deg, #fab2ff 40%, #c9b3de);
+    border-radius: 5px;
+}
+
+.search-bar input {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.add-to-cart {
+    background-color: #129e7f;
+    color: whitesmoke;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.add-to-cart:hover {
+    background-color: #218838;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+    margin-top: 90px; 
+}
+
+
+.product-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.product-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(250, 178, 255, 0.1), rgba(201, 179, 222, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 1;
+}
+
+.product-card:hover::before {
+    opacity: 1;
+}
+
+.product-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.1);
+}
+
+.product-info {
+    margin-top: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.read-more:hover {
+    background: #218838;
+}
+
+.medicine-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+
+.footer {
+    background: linear-gradient(to bottom, #ffffff, #d9f2f2);
+    padding: 40px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #056272;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.footer-column h3::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: #129e7f;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: #192231;
+    font-size: 14px;
+    transition: color 0.3s ease-in-out;
+}
+
+.footer-column ul li a:hover {
+    color: #129e7f;
+}
+
+.social-links {
+    text-align: center;
+}
+
+.social-links .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-links .social-icons img {
+    height: 35px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.social-links .social-icons img:hover {
+    transform: scale(1.1);
+}
+
+
+.payment-partners {
+    text-align: center;
+    padding: 20px;
+    background: #f9f9f9;
+    border-top: 1px solid #e0e0e0;
+}
+
+.payment-partners img {
+    height: 30px;
+    margin-right: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.payment-partners img:hover {
+    transform: scale(1.1);
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo"><img src="Medical.png" alt="Medical Logo"></a>
+        <span class="name">Bloom Healthcare</span>
+        <nav class="headbar">
+            <a href="#">Home</a>
+            <a href="Categories.html">Categories</a>
+            <a href="Login.html">Login</a>
+            <a href="Service.html">Service</a>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for medicines...">
+        </div>
+        <button class="add-to-cart">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+    </header>
+    <div class="container">
+        <h2 style="text-align:center;">Our Medicines</h2>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="product-card">
+                        <img src="../images/Paracetamol.jpg" alt="Paracetamol" class="product-img">
+                        <h3>Paracetamol</h3>
+                        <p>₹50</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="product-card">
+                        <img src="../images/aspirin.jpg" alt="Ibuprofen" class="product-img">
+                        <h3>Ibuprofen</h3>
+                        <p>₹80</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="medicine-list">
+            <div class="product-card">
+                <img src="aspirin.jpg" alt="Aspirin" class="product-img">
+                <div class="product-info">
+                    <h3>Aspirin</h3>
+                    <p>₹60</p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="amoxicillin.webp" alt="Amoxicillin" class="product-img">
+                <div class="product-info">
+                    <h3>Amoxicillin</h3>
+                    <p>₹90</p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="cetirizine.jpg" alt="cetirizine" class="product-img">
+                <div class="product-info">
+                    <h3>Cetirizine</h3>
+                    <p>₹40</p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="Antibiotics.jpg" alt="Antibiotics" class="product-img">
+                <div class="product-info">
+                    <h3>Antibiotics</h3>
+                    <p>₹120</p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>Email: support@medicare.com</p>
+                <p>Phone: +91 9876543210</p>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <p>Online Consultation</p>
+                <p>Home Delivery</p>
+            </div>
+            <div class="footer-section">
+                <h4>Others</h4>
+                <p>About Us</p>
+                <p>Terms & Conditions</p>
+            </div>
+        </div>
+    </footer> 
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="footer-column">
+            <h3>COMPANY</h3>
+            <ul>
+                <li><a href="#">About Bloom HealthCare</a></li>
+                <li><a href="#">Customers Review</a></li>
+                 <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>OUR POLICIES</h3>
+            <ul>
+                <li><a href="#">Terms and Conditions</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Fees and Payments Policy</a></li>
+                <li><a href="#">Shipping and Delivery Policy</a></li>
+                <li><a href="#">Return, Refund and Cancellation Policy</a></li>
+           
+            </ul>
+        </div>
+        
+        
+        <div class="footer-column" style="text-align: center; padding: 20px;">
+            <h3>Social Network</h3>
+            <ul>
+                
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">LinkedIn</a></li>
+                <li><a href="#">Instagram</a></li>
+                
+            </ul> 
+            
+            <img src="../images/facebook.png" alt="Facebook" style="height: 35px; ">
+            <img src="../images/Instagram.png" alt="Instagram"  style="height: 35px;">
+            <img src="../images/Linkedin.png" alt="LinkedIn"  style="height: 35px;">
+            <img src="https://img.icons8.com/?size=160&id=k4jADXhS5U1t&format=png" alt="TeleGram"  style="height: 35px;">
+            <img src="https://img.icons8.com/?size=100&id=phOKFKYpe00C&format=png" alt="Twitter"  style="height: 35px;">
+            <img src="https://img.icons8.com/?size=100&id=AS2a6aA9BwK3&format=png" alt="Threads"  style="height: 35px;">
+        </div>
+        
+    </footer>
+    <div class="payment-partners" style="text-align: center; padding: 20px;">
+        <img src="https://img.icons8.com/?size=96&id=d3FdjviJ7gNe&format=png" alt="Google Pay">
+        <img src="../images/PhonePe.png" alt="PhonePe">
+        <img src="https://img.icons8.com/?size=96&id=68067&format=png" alt="Paytm">
+        <img src="../images/Rupay.png" alt="RuPay">
+        <img src="../images/Mastercard.png" alt="Mastercard">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            }
+        });
+    </script> 
+</body>
+</html>
+
+
+     
+
+
+     -->
+
+
+     <!DOCTYPE html>
+     <html lang="en">
+     <head>
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>Medicine Page - Bloom Healthcare</title>
+         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+         <style>
+             :root {
+                 --primary-color: #056272;
+                 --secondary-color: #129e7f;
+                 --accent-color: #fab2ff;
+                 --light-bg: #f5f9fa;
+                 --dark-text: #192231;
+                 --light-text: #f5f9fa;
+                 --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                 --transition: all 0.3s ease-in-out;
+             }
+     
+             * {
+                 margin: 0;
+                 padding: 0;
+                 box-sizing: border-box;
+                 font-family: 'Poppins', sans-serif;
+             }
+     
+             body {
+                 background-color: var(--light-bg);
+                 color: var(--dark-text);
+                 overflow-x: hidden;
+             }
+    
+             .header {
+                 height: 80px;
+                 position: fixed;
+                 top: 0;
+                 left: 0;
+                 right: 0;
+                 display: flex;
+                 align-items: center;
+                 justify-content: space-between;
+                 padding: 10px 5%;
+                 background: linear-gradient(135deg, #adeff2 0%, #7fd8e1 100%);
+                 z-index: 1000;
+                 box-shadow: var(--shadow);
+                 transition: var(--transition);
+             }
+     
+             .header.scrolled {
+                 height: 70px;
+                 background: rgba(173, 239, 242, 0.95);
+                 backdrop-filter: blur(10px);
+             }
+     
+             .logo {
+                 display: flex;
+                 align-items: center;
+                 gap: 10px;
+             }
+     
+             .logo img {
+                 height: 60px;
+                 width: 60px;
+                 object-fit: contain;
+                 transition: var(--transition);
+             }
+     
+             .header.scrolled .logo img {
+                 height: 50px;
+                 width: 50px;
+             }
+     
+              .name {
+                 font-weight: 700;
+                 font-size: 1.5rem;
+                 color: var(--primary-color); 
+                 text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+             }
+      
+             .headbar {
+                 display: flex;
+                 gap: 15px;
+             }
+     
+             .headbar a {
+                 font-size: 1rem;
+                 padding: 0.5rem 1rem;
+                 color: var(--dark-text);
+                 font-weight: 500;
+                 position: relative;
+                 transition: var(--transition);
+             }
+     
+             .headbar a::after {
+                 content: '';
+                 position: absolute;
+                 bottom: 0;
+                 left: 50%;
+                 transform: translateX(-50%);
+                 width: 0;
+                 height: 2px;
+                 background: var(--secondary-color);
+                 transition: var(--transition);
+             }
+     
+             .headbar a:hover {
+                 color: var(--primary-color);
+             }
+     
+             .headbar a:hover::after {
+                 width: 70%;
+             }
+     
+             .search-cart {
+                 display: flex;
+                 align-items: center;
+                 gap: 15px;
+             }
+     
+             .search-bar {
+                 position: relative;
+             }
+     
+             .search-bar input {
+                 padding: 10px 15px;
+                 padding-right: 40px;
+                 border-radius: 30px;
+                 border: 1px solid #ccc;
+                 outline: none;
+                 min-width: 200px;
+                 transition: var(--transition);
+             }
+     
+             .search-bar input:focus {
+                 border-color: var(--secondary-color);
+                 box-shadow: 0 0 0 2px rgba(18, 158, 127, 0.2);
+             }
+     
+             .search-bar i {
+                 position: absolute;
+                 right: 15px;
+                 top: 50%;
+                 transform: translateY(-50%);
+                 color: var(--primary-color);
+             }
+     
+             .add-to-cart {
+                 background-color: var(--secondary-color);
+                 color: white;
+                 border: none;
+                 padding: 10px 20px;
+                 border-radius: 30px;
+                 cursor: pointer;
+                 font-weight: 500;
+                 display: flex;
+                 align-items: center;
+                 gap: 8px;
+                 transition: var(--transition);
+                 box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+             }
+     
+             .add-to-cart:hover {
+                 background-color: #0e8a6f;
+                 transform: translateY(-2px);
+                 box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+             }
+     
+             .cart-count {
+                 background-color: var(--accent-color);
+                 color: var(--dark-text);
+                 border-radius: 50%;
+                 width: 20px;
+                 height: 20px;
+                 display: flex;
+                 align-items: center;
+                 justify-content: center;
+                 font-size: 12px;
+                 font-weight: bold;
+                 margin-left: 5px;
+             }
+     
+             
+             .mobile-menu-btn {
+                 display: none;
+                 background: none;
+                 border: none;
+                 font-size: 1.5rem;
+                 color: var(--primary-color);
+                 cursor: pointer;
+             }
+     
+             
+             .hero {
+                 height: 400px;
+                 background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3');
+                 background-size: cover;
+                 background-position: center;
+                 display: flex;
+                 align-items: center;
+                 justify-content: center;
+                 text-align: center;
+                 color: white;
+                 margin-top: 80px;
+                 position: relative;
+                 overflow: hidden;
+             }
+     
+             .hero::before {
+                 content: '';
+                 position: absolute;
+                 top: 0;
+                 left: 0;
+                 width: 100%;
+                 height: 100%;
+                 background: linear-gradient(135deg, rgba(5, 98, 114, 0.7) 0%, rgba(18, 158, 127, 0.7) 100%);
+                 z-index: 1;
+             }
+     
+             .hero-content {
+                 position: relative;
+                 z-index: 2;
+                 max-width: 800px;
+                 padding: 0 20px;
+                 animation: fadeInUp 1s ease-out;
+             }
+     
+             .hero h1 {
+                 font-size: 2.5rem;
+                 margin-bottom: 20px;
+                 text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+             }
+     
+             .hero p {
+                 font-size: 1.2rem;
+                 margin-bottom: 30px;
+             }
+     
+             .hero-btn {
+                 display: inline-block;
+                 padding: 12px 30px;
+                 background-color: white;
+                 color: var(--primary-color);
+                 border-radius: 30px;
+                 font-weight: 600;
+                 text-decoration: none;
+                 transition: var(--transition);
+                 box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+             }
+     
+             .hero-btn:hover {
+                 transform: translateY(-3px);
+                 box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+                 background-color: var(--accent-color);
+                 color: white;
+             }
+     
+             /* Main Container */
+             .container {
+                 width: 90%;
+                 max-width: 1200px;
+                 margin: 40px auto;
+                 padding: 20px;
+             }
+     
+             .section-title {
+                 text-align: center;
+                 margin-bottom: 40px;
+                 position: relative;
+             }
+     
+             .section-title h2 {
+                 font-size: 2rem;
+                 color: var(--primary-color);
+                 display: inline-block;
+                 padding-bottom: 10px;
+             }
+     
+             .section-title h2::after {
+                 content: '';
+                 position: absolute;
+                 bottom: 0;
+                 left: 50%;
+                 transform: translateX(-50%);
+                 width: 80px;
+                 height: 3px;
+                 background: var(--secondary-color);
+             }
+     
+             
+             .featured-products {
+                 margin: 60px 0;
+             }
+     
+             .swiper {
+                 width: 100%;
+                 height: 100%;
+                 padding: 20px 0;
+             }
+     
+             .swiper-slide {
+                 text-align: center;
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                 padding: 10px;
+             }
+     
+             
+             .product-card {
+                 background: white;
+                 border-radius: 15px;
+                 overflow: hidden;
+                 box-shadow: var(--shadow);
+                 transition: var(--transition);
+                 position: relative;
+                 height: 100%;
+                 display: flex;
+                 flex-direction: column;
+             }
+     
+             .product-card:hover {
+                 transform: translateY(-10px);
+                 box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+             }
+     
+             .product-badge {
+                 position: absolute;
+                 top: 10px;
+                 left: 10px;
+                 background-color: var(--secondary-color);
+                 color: white;
+                 padding: 5px 10px;
+                 border-radius: 5px;
+                 font-size: 0.8rem;
+                 font-weight: 600;
+                 z-index: 2;
+             }
+     
+             .product-img-container {
+                 height: 200px;
+                 overflow: hidden;
+                 position: relative;
+             }
+     
+             .product-img {
+                 width: 100%;
+                 height: 100%;
+                 object-fit: cover;
+                 transition: transform 0.5s ease;
+             }
+     
+             .product-card:hover .product-img {
+                 transform: scale(1.1);
+             }
+     
+             .product-info {
+                 padding: 20px;
+                 flex-grow: 1;
+                 display: flex;
+                 flex-direction: column;
+             }
+     
+             .product-info h3 {
+                 font-size: 1.2rem;
+                 margin-bottom: 10px;
+                 color: var(--primary-color);
+             }
+     
+             .product-description {
+                 font-size: 0.9rem;
+                 color: #666;
+                 margin-bottom: 15px;
+                 flex-grow: 1;
+             }
+     
+             .product-price {
+                 font-size: 1.2rem;
+                 font-weight: 700;
+                 color: var(--secondary-color);
+                 margin-bottom: 15px;
+             }
+     
+             .product-rating {
+                 display: flex;
+                 align-items: center;
+                 justify-content: center;
+                 gap: 5px;
+                 margin-bottom: 15px;
+             }
+     
+             .product-rating i {
+                 color: #ffc107;
+                 font-size: 0.9rem;
+             }
+     
+             .product-actions {
+                 display: flex;
+                 justify-content: space-between;
+                 gap: 10px;
+             }
+     
+             .read-more, .add-to-cart-btn {
+                 flex: 1;
+                 padding: 8px 15px;
+                 border-radius: 5px;
+                 font-weight: 500;
+                 text-align: center;
+                 transition: var(--transition);
+             }
+     
+             .read-more {
+                 background-color: var(--primary-color);
+                 color: white;
+                 border: none;
+             }
+     
+             .read-more:hover {
+                 background-color: #034555;
+             }
+     
+             .add-to-cart-btn {
+                 background-color: white;
+                 color: var(--secondary-color);
+                 border: 1px solid var(--secondary-color);
+             }
+     
+             .add-to-cart-btn:hover {
+                 background-color: var(--secondary-color);
+                 color: white;
+             }
+     
+            
+             .categories {
+                 margin: 60px 0;
+             }
+     
+             .category-grid {
+                 display: grid;
+                 grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                 gap: 20px;
+             }
+     
+             .category-card {
+                 background: white;
+                 border-radius: 15px;
+                 overflow: hidden;
+                 box-shadow: var(--shadow);
+                 transition: var(--transition);
+                 position: relative;
+                 text-align: center;
+             }
+     
+             .category-card:hover {
+                 transform: translateY(-5px);
+                 box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+             }
+     
+             .category-img {
+                 width: 100%;
+                 height: 150px;
+                 object-fit: cover;
+             }
+     
+             .category-info {
+                 padding: 20px;
+             }
+     
+             .category-info h3 {
+                 font-size: 1.2rem;
+                 margin-bottom: 10px;
+                 color: var(--primary-color);
+             }
+     
+             .category-count {
+                 color: var(--secondary-color);
+                 font-weight: 600;
+             }
+     
+             
+             .health-tips {
+                 margin: 60px 0;
+                 background-color: white;
+                 padding: 40px;
+                 border-radius: 15px;
+                 box-shadow: var(--shadow);
+             }
+     
+             .tips-container {
+                 display: grid;
+                 grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+                 gap: 30px;
+                 margin-top: 30px;
+             }
+     
+             .tip-card {
+                 background: var(--light-bg);
+                 border-radius: 10px;
+                 padding: 20px;
+                 transition: var(--transition);
+                 border-left: 4px solid var(--secondary-color); 
+             }
+     
+             .tip-card:hover {
+                 transform: translateY(-5px);
+                 box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+             }
+     
+             .tip-card h3 {
+                 color: var(--primary-color);
+                 margin-bottom: 10px;
+                 display: flex;
+                 align-items: center;
+                 gap: 10px;
+             }
+     
+             .tip-card h3 i {
+                 color: var(--secondary-color);
+             }
+     
+            
+             .doctor-consultation {
+                 background: linear-gradient(135deg, #f5f9fa 0%, #e1f7f8 100%);
+                 padding: 60px 20px;
+                 border-radius: 15px;
+                 margin: 60px 0;
+                 text-align: center;
+                 position: relative;
+                 overflow: hidden;
+                 border: 1px solid #d1e9eb;
+             }
+     
+             .doctor-consultation::before {
+                 content: '';
+                 position: absolute;
+                 top: -50px;
+                 right: -50px;
+                 width: 200px;
+                 height: 200px;
+                 background: rgba(5, 98, 114, 0.05);
+                 border-radius: 50%;
+             }
+     
+             .doctor-consultation-content {
+                 max-width: 800px;
+                 margin: 0 auto;
+                 position: relative;
+                 z-index: 1;
+             }
+     
+             .doctor-consultation h2 {
+                 color: var(--primary-color);
+                 margin-bottom: 20px;
+             }
+     
+             .doctor-consultation p {
+                 color: #555;
+                 margin-bottom: 30px;
+                 font-size: 1.1rem;
+             }
+     
+             .consultation-features {
+                 display: grid;
+                 grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                 gap: 30px;
+                 margin-top: 40px;
+             }
+     
+             .consultation-feature {
+                 background: white;
+                 padding: 30px 20px;
+                 border-radius: 10px;
+                 box-shadow: var(--shadow);
+                 transition: var(--transition);
+             }
+     
+             .consultation-feature:hover {
+                 transform: translateY(-5px);
+                 box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+             }
+     
+             .consultation-feature i {
+                 font-size: 2.5rem;
+                 color: var(--secondary-color);
+                 margin-bottom: 20px;
+             }
+     
+             .consultation-feature h3 {
+                 color: var(--primary-color);
+                 margin-bottom: 15px;
+             }
+     
+             .consult-btn {
+                 display: inline-block;
+                 padding: 12px 30px;
+                 background-color: var(--secondary-color);
+                 color: white;
+                 border-radius: 30px;
+                 font-weight: 600;
+                 text-decoration: none;
+                 transition: var(--transition);
+                 box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                 margin-top: 30px;
+             }
+     
+             .consult-btn:hover {
+                 background-color: #0e8a6f;
+                 transform: translateY(-3px);
+                 box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+             }
+     
+             
+             .testimonials {
+                 margin: 60px 0;
+                 position: relative;
+             }
+     
+             .testimonial-container {
+                 position: relative;
+                 padding: 40px 0;
+             }
+     
+             .testimonial-slider {
+                 padding: 30px 0;
+             }
+     
+             .testimonial-card {
+                 background: white;
+                 border-radius: 15px;
+                 padding: 40px;
+                 box-shadow: var(--shadow);
+                 margin: 0 15px;
+                 position: relative;
+                 height: 100%;
+                 display: flex;
+                 flex-direction: column;
+             }
+     
+             .testimonial-card::before {
+                 content: '"';
+                 position: absolute;
+                 top: 20px;
+                 left: 20px;
+                 font-size: 5rem;
+                 color: rgba(18, 158, 127, 0.1);
+                 font-family: serif;
+                 line-height: 1;
+             }
+     
+             .testimonial-content {
+                 margin-bottom: 25px;
+                 font-style: italic;
+                 color: #555;
+                 position: relative;
+                 z-index: 1;
+                 flex-grow: 1;
+             }
+     
+             .testimonial-author {
+                 display: flex;
+                 align-items: center;
+                 gap: 15px;
+             }
+     
+             .author-img {
+                 width: 60px;
+                 height: 60px;
+                 border-radius: 50%;
+                 object-fit: cover;
+                 border: 2px solid var(--secondary-color);
+             }
+     
+             .author-info h4 {
+                 color: var(--primary-color);
+                 margin-bottom: 5px;
+             }
+     
+             .author-info p {
+                 color: #777;
+                 font-size: 0.9rem;
+             }
+     
+             .testimonial-rating {
+                 color: #ffc107;
+                 margin-top: 5px;
+                 font-size: 0.9rem;
+             }
+     
+             .testimonial-nav {
+                 position: absolute;
+                 top: 50%;
+                 width: 100%;
+                 display: flex;
+                 justify-content: space-between;
+                 z-index: 10;
+                 pointer-events: none;
+             }
+     
+             .testimonial-nav button {
+                 background: var(--secondary-color);
+                 color: white;
+                 border: none;
+                 width: 40px;
+                 height: 40px;
+                 border-radius: 50%;
+                 display: flex;
+                 align-items: center;
+                 justify-content: center;
+                 cursor: pointer;
+                 transition: var(--transition);
+                 pointer-events: auto;
+                 box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+             }
+     
+             .testimonial-nav button:hover {
+                 background: #0e8a6f;
+                 transform: scale(1.1);
+             }
+     
+             .testimonial-nav button.swiper-button-disabled {
+                 opacity: 0.5;
+                 cursor: not-allowed;
+             }
+     
+             
+             .footer {
+                 background: linear-gradient(to bottom, #ffffff 0%, #d9f2f2 100%);
+                 padding: 60px 0 0;
+                 border-top: 1px solid #e0e0e0;
+             }
+     
+             .footer-content {
+                 display: grid;
+                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                 gap: 40px;
+                 max-width: 1200px;
+                 margin: 0 auto;
+                 padding: 0 20px;
+             }
+     
+             .footer-column h3 {
+                 font-size: 1.2rem;
+                 font-weight: 600;
+                 color: var(--primary-color);
+                 margin-bottom: 20px;
+                 position: relative;
+                 padding-bottom: 10px;
+             }
+     
+             .footer-column h3::after {
+                 content: '';
+                 position: absolute;
+                 bottom: 0;
+                 left: 0;
+                 width: 50px;
+                 height: 2px;
+                 background: var(--secondary-color);
+             }
+     
+             .footer-column ul {
+                 list-style: none;
+             }
+     
+             .footer-column ul li {
+                 margin-bottom: 12px;
+             }
+     
+             .footer-column ul li a {
+                 color: #555;
+                 text-decoration: none;
+                 transition: var(--transition);
+                 display: flex;
+                 align-items: center;
+                 gap: 8px;
+             }
+     
+             .footer-column ul li a:hover {
+                 color: var(--secondary-color);
+                 padding-left: 5px;
+             }
+     
+             .footer-column ul li a i {
+                 font-size: 0.8rem;
+             }
+     
+             .social-links {
+                 display: flex;
+                 gap: 15px;
+                 margin-top: 20px;
+             }
+     
+             .social-links a {
+                 display: flex;
+                 align-items: center;
+                 justify-content: center;
+                 width: 40px;
+                 height: 40px;
+                 background: white;
+                 border-radius: 50%;
+                 color: var(--primary-color);
+                 transition: var(--transition);
+                 box-shadow: var(--shadow);
+             }
+     
+             .social-links a:hover {
+                 background: var(--secondary-color);
+                 color: white;
+                 transform: translateY(-3px);
+             }
+     
+             .payment-partners {
+                 text-align: center;
+                 padding: 30px 20px;
+                 background: white;
+                 margin-top: 40px;
+             }
+     
+             .payment-partners h3 {
+                 margin-bottom: 20px;
+                 color: var(--primary-color);
+             }
+     
+             .payment-icons {
+                 display: flex;
+                 flex-wrap: wrap;
+                 justify-content: center;
+                 gap: 15px;
+             }
+     
+             .payment-icons img {
+                 height: 30px;
+                 filter: grayscale(100%);
+                 opacity: 0.7;
+                 transition: var(--transition);
+             }
+     
+             .payment-icons img:hover {
+                 filter: grayscale(0);
+                 opacity: 1;
+                 transform: translateY(-3px);
+             }
+     
+             .copyright {
+                 text-align: center;
+                 padding: 20px;
+                 background: var(--primary-color);
+                 color: white;
+                 font-size: 0.9rem;
+             }
+     
+             /* Animations */
+             @keyframes fadeInUp {
+                 from {
+                     opacity: 0;
+                     transform: translateY(20px);
+                 }
+                 to {
+                     opacity: 1;
+                     transform: translateY(0);
+                 }
+             }
+     
+             @keyframes pulse {
+                 0% {
+                     transform: scale(1);
+                 }
+                 50% {
+                     transform: scale(1.05);
+                 }
+                 100% {
+                     transform: scale(1);
+                 }
+             }
+     
+             .pulse {
+                 animation: pulse 2s infinite;
+             }
+     
+             
+             @media (max-width: 992px) {
+                 .header {
+                     padding: 10px 3%;
+                 }
+                 
+                 .headbar {
+                     position: fixed;
+                     top: 80px;
+                     left: -100%;
+                     width: 80%;
+                     height: calc(100vh - 80px);
+                     background: white;
+                     flex-direction: column;
+                     align-items: center;
+                     justify-content: flex-start;
+                     padding-top: 30px;
+                     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                     transition: var(--transition);
+                     z-index: 999;
+                 }
+                 
+                 .headbar.active {
+                     left: 0;
+                 }
+                 
+                 .mobile-menu-btn {
+                     display: block;
+                 }
+                 
+                 .search-cart {
+                     margin-left: auto;
+                     margin-right: 15px;
+                 }
+                 
+                 .hero h1 {
+                     font-size: 2rem;
+                 }
+                 
+                 .section-title h2 {
+                     font-size: 1.5rem;
+                 }
+                 
+                 .testimonial-card {
+                     padding: 30px;
+                 }
+                 
+                 .footer-content {
+                     grid-template-columns: 1fr 1fr;
+                 }
+             }
+     
+             @media (max-width: 768px) {
+                 .hero {
+                     height: 350px;
+                     margin-top: 70px;
+                 }
+                 
+                 .hero h1 {
+                     font-size: 1.8rem;
+                 }
+                 
+                 .section-title h2 {
+                     font-size: 1.5rem;
+                 }
+                 
+                 .testimonial-card {
+                     padding: 25px;
+                 }
+                 
+                 .testimonial-nav {
+                     display: none;
+                 }
+                 
+                 .consultation-features {
+                     grid-template-columns: 1fr;
+                 }
+             }
+     
+             @media (max-width: 576px) {
+                 .header {
+                     height: 70px;
+                 }
+                 
+                 .logo img {
+                     height: 50px;
+                     width: 50px;
+                 }
+                 
+                 .name {
+                     font-size: 1.2rem;
+                 }
+                 
+                 .hero {
+                     height: 300px;
+                 }
+                 
+                 .hero h1 {
+                     font-size: 1.5rem;
+                 }
+                 
+                 .hero p {
+                     font-size: 1rem;
+                 }
+                 
+                 .hero-btn {
+                     padding: 10px 20px;
+                 }
+                 
+                 .footer-content {
+                     grid-template-columns: 1fr;
+                 }
+                 
+                 .product-actions {
+                     flex-direction: column;
+                 }
+                 
+                 .testimonial-card {
+                     padding: 20px;
+                 }
+             }
+         </style>
+     </head>
+     <body>
+         <!-- Header Section -->
+         <header class="header" id="header">
+             <a href="#" class="logo">
+                 <img src="../images/Medical.png" alt="Medical Logo">
+                 <span style="font-size: 18px; font-weight: bold; margin-top: 5px; margin-right: 3rem; color: #01525e;">Bloom Healthcare</span>
+             </a>
+             
+             <button class="mobile-menu-btn" id="mobileMenuBtn">
+                 <i class="fas fa-bars"></i>
+             </button>
+             
+             <nav class="headbar" id="headbar">
+                 <a href="#">Home</a>
+                 <a href="Categories.html">Categories</a>
+                 <a href="Login.html">Login</a>
+                 <a href="Service.html">Service</a>
+             </nav>
+             
+             <div class="search-cart">
+                 <div class="search-bar">
+                     <input type="text" placeholder="Search medicines...">
+                     <i class="fas fa-search"></i>
+                 </div>
+                 <button class="add-to-cart">
+                     <i class="fas fa-shopping-cart"></i>
+                     <!-- <span class="cart-count"></span> -->
+                 </button>
+             </div>
+         </header>
+     
+         <!-- Hero Section -->
+         <section class="hero">
+             <div class="hero-content">
+                 <h1>Your Trusted Online Pharmacy</h1>
+                 <p>Get genuine medicines delivered to your doorstep with our fast and reliable service</p>
+                 <a href="#" class="hero-btn pulse">Shop Now</a>
+             </div>
+         </section>
+     
+         <!-- Main Container -->
+         <div class="container">
+             <!-- Featured Products -->
+             <section class="featured-products">
+                 <div class="section-title">
+                     <h2>Featured Products</h2>
+                 </div>
+                 
+                 <div class="swiper featuredSwiper">
+                     <div class="swiper-wrapper">
+                         <!-- Product 1 -->
+                         <div class="swiper-slide">
+                             <div class="product-card">
+                                 <span class="product-badge">Best Seller</span>
+                                 <div class="product-img-container">
+                                     <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3" alt="Paracetamol" class="product-img">
+                                 </div>
+                                 <div class="product-info">
+                                     <h3>Paracetamol 500mg</h3>
+                                     <p class="product-description">Effective relief from fever and mild to moderate pain</p>
+                                     <div class="product-rating">
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star-half-alt"></i>
+                                         <span>(124)</span>
+                                     </div>
+                                     <p class="product-price">₹50</p>
+                                     <div class="product-actions">
+                                         <a href="#" class="read-more">Details</a>
+                                         <button class="add-to-cart-btn">Add to Cart</button>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                         
+                         <!-- Product 2 -->
+                         <div class="swiper-slide">
+                             <div class="product-card">
+                                 <span class="product-badge">Trending</span>
+                                 <div class="product-img-container">
+                                     <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?ixlib=rb-4.0.3" alt="Ibuprofen" class="product-img">
+                                 </div>
+                                 <div class="product-info">
+                                     <h3>Ibuprofen 400mg</h3>
+                                     <p class="product-description">For relief of pain, inflammation and fever</p>
+                                     <div class="product-rating">
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="far fa-star"></i>
+                                         <span>(89)</span>
+                                     </div>
+                                     <p class="product-price">₹80</p>
+                                     <div class="product-actions">
+                                         <a href="#" class="read-more">Details</a>
+                                         <button class="add-to-cart-btn">Add to Cart</button>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                         
+                         <!-- Product 3 -->
+                         <div class="swiper-slide">
+                             <div class="product-card">
+                                 <div class="product-img-container">
+                                     <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3" alt="Vitamin C" class="product-img">
+                                 </div>
+                                 <div class="product-info">
+                                     <h3>Vitamin C 500mg</h3>
+                                     <p class="product-description">Boosts immunity and promotes healthy skin</p>
+                                     <div class="product-rating">
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <span>(215)</span>
+                                     </div>
+                                     <p class="product-price">₹120</p>
+                                     <div class="product-actions">
+                                         <a href="#" class="read-more">Details</a>
+                                         <button class="add-to-cart-btn">Add to Cart</button>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                         
+                         <!-- Product 4 -->
+                         <div class="swiper-slide">
+                             <div class="product-card">
+                                 <span class="product-badge">New</span>
+                                 <div class="product-img-container">
+                                     <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3" alt="Cetirizine" class="product-img">
+                                 </div>
+                                 <div class="product-info">
+                                     <h3>Cetirizine 10mg</h3>
+                                     <p class="product-description">Relief from allergy symptoms like sneezing and itching</p>
+                                     <div class="product-rating">
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star"></i>
+                                         <i class="fas fa-star-half-alt"></i>
+                                         <span>(176)</span>
+                                     </div>
+                                     <p class="product-price">₹40</p>
+                                     <div class="product-actions">
+                                         <a href="#" class="read-more">Details</a>
+                                         <button class="add-to-cart-btn">Add to Cart</button>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                     <div class="swiper-pagination"></div>
+                 </div>
+             </section>
+     
+             <!-- Medicine Categories -->
+             <section class="categories">
+                 <div class="section-title">
+                     <h2>Medicine Categories</h2>
+                 </div>
+                 
+                 <div class="category-grid">
+                     <!-- Category 1 -->
+                     <div class="category-card">
+                         <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3" alt="Pain Relief" class="category-img">
+                         <div class="category-info">
+                             <h3>Pain Relief</h3>
+                             <p><span class="category-count">42</span> products</p>
+                         </div>
+                     </div>
+                     
+                     <!-- Category 2 -->
+                     <div class="category-card">
+                         <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3" alt="Vitamins" class="category-img">
+                         <div class="category-info">
+                             <h3>Vitamins & Supplements</h3>
+                             <p><span class="category-count">36</span> products</p>
+                         </div>
+                     </div>
+                     
+                     <!-- Category 3 -->
+                     <div class="category-card">
+                         <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?ixlib=rb-4.0.3" alt="Cold & Flu" class="category-img">
+                         <div class="category-info">
+                             <h3>Cold & Flu</h3>
+                             <p><span class="category-count">28</span> products</p>
+                         </div>
+                     </div>
+                     
+                     <!-- Category 4 -->
+                     <div class="category-card">
+                         <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3" alt="Digestive Care" class="category-img">
+                         <div class="category-info">
+                             <h3>Digestive Care</h3>
+                             <p><span class="category-count">31</span> products</p>
+                         </div>
+                     </div>
+                 </div>
+             </section>
+     
+             <!-- Health Tips Section -->
+             <section class="health-tips">
+                 <div class="section-title">
+                     <h2>Health Tips & Advice</h2>
+                 </div>
+                 
+                 <div class="tips-container">
+                     <!-- Tip 1 -->
+                     <div class="tip-card">
+                         <h3><i class="fas fa-heartbeat"></i> Heart Health</h3>
+                         <p>Regular exercise and a balanced diet can significantly improve your cardiovascular health. Aim for at least 30 minutes of moderate activity daily.</p>
+                     </div>
+                     
+                     <!-- Tip 2 -->
+                     <div class="tip-card">
+                         <h3><i class="fas fa-utensils"></i> Healthy Eating</h3>
+                         <p>Incorporate more fruits, vegetables, and whole grains into your diet. Limit processed foods and sugars for better overall health.</p>
+                     </div>
+                     
+                     <!-- Tip 3 -->
+                     <div class="tip-card">
+                         <h3><i class="fas fa-moon"></i> Sleep Hygiene</h3>
+                         <p>Maintain a consistent sleep schedule and create a restful environment. Adults should aim for 7-9 hours of quality sleep each night.</p>
+                     </div>
+                     
+                     <!-- Tip 4 -->
+                     <div class="tip-card">
+                         <h3><i class="fas fa-hand-holding-water"></i> Hydration</h3>
+                         <p>Drink at least 8 glasses of water daily. Proper hydration supports digestion, circulation, and temperature regulation.</p>
+                     </div>
+                 </div>
+             </section>
+     
+             <!-- Doctor Consultation Section (Replaces Newsletter) -->
+             <section class="doctor-consultation">
+                 <div class="doctor-consultation-content">
+                     <h2>Online Doctor Consultation</h2>
+                     <p>Consult with certified doctors from the comfort of your home. Get prescriptions, medical advice, and treatment plans instantly.</p>
+                     
+                     <div class="consultation-features">
+                         <!-- Feature 1 -->
+                         <div class="consultation-feature">
+                             <i class="fas fa-user-md"></i>
+                             <h3>Certified Doctors</h3>
+                             <p>Consult with experienced and qualified medical professionals</p>
+                         </div>
+                         
+                         <!-- Feature 2 -->
+                         <div class="consultation-feature">
+                             <i class="fas fa-clock"></i>
+                             <h3>24/7 Availability</h3>
+                             <p>Access to doctors anytime, anywhere</p>
+                         </div>
+                         
+                         <!-- Feature 3 -->
+                         <div class="consultation-feature">
+                             <i class="fas fa-prescription"></i>
+                             <h3>Digital Prescriptions</h3>
+                             <p>Receive prescriptions instantly in your email</p>
+                         </div>
+                         
+                         <!-- Feature 4 -->
+                         <div class="consultation-feature">
+                             <i class="fas fa-rupee-sign"></i>
+                             <h3>Affordable Pricing</h3>
+                             <p>Consultations starting at just ₹199</p>
+                         </div>
+                     </div>
+                     
+                     <a href="#" class="consult-btn">Book Consultation Now</a>
+                 </div>
+             </section>
+     
+             <!-- Testimonials -->
+             <section class="testimonials">
+                 <div class="section-title">
+                     <h2>What Our Customers Say</h2>
+                 </div>
+                 
+                 <div class="testimonial-container">
+                     <div class="testimonial-nav">
+                         <button class="testimonial-prev"><i class="fas fa-chevron-left"></i></button>
+                         <button class="testimonial-next"><i class="fas fa-chevron-right"></i></button>
+                     </div>
+                     
+                     <div class="swiper testimonial-slider">
+                         <div class="swiper-wrapper">
+                             <!-- Testimonial 1 -->
+                             <div class="swiper-slide">
+                                 <div class="testimonial-card">
+                                     <div class="testimonial-content">
+                                         <p>I've been using Bloom Healthcare for all my medical needs for the past year. Their service is fast, reliable, and their prices are competitive. The medicines always arrive well-packaged and before the estimated delivery date. The customer support team is also very responsive and helpful.</p>
+                                     </div>
+                                     <div class="testimonial-author">
+                                         <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Priya Sharma" class="author-img">
+                                         <div class="author-info">
+                                             <h4>Priya Sharma</h4>
+                                             <p>Regular Customer</p>
+                                             <div class="testimonial-rating">
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <span>4.9/5</span>
+                                             </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+                             
+                             <!-- Testimonial 2 -->
+                             <div class="swiper-slide">
+                                 <div class="testimonial-card">
+                                     <div class="testimonial-content">
+                                         <p>As someone with chronic conditions, I need regular medication. Bloom Healthcare has made my life so much easier with their timely deliveries and excellent customer service. Their reminder system ensures I never run out of my essential medicines. The online consultation feature is a game-changer!</p>
+                                     </div>
+                                     <div class="testimonial-author">
+                                         <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Raj Patel" class="author-img">
+                                         <div class="author-info">
+                                             <h4>Raj Patel</h4>
+                                             <p>Chronic Care Patient</p>
+                                             <div class="testimonial-rating">
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star-half-alt"></i>
+                                                 <span>4.7/5</span>
+                                             </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+                             
+                             <!-- Testimonial 3 -->
+                             <div class="swiper-slide">
+                                 <div class="testimonial-card">
+                                     <div class="testimonial-content">
+                                         <p>I was skeptical about ordering medicines online at first, but Bloom Healthcare has completely changed my mind. The quality is guaranteed, and their pharmacists are available for consultation. Highly recommended for busy professionals! The mobile app makes reordering medicines a breeze.</p>
+                                     </div>
+                                     <div class="testimonial-author">
+                                         <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ananya Gupta" class="author-img">
+                                         <div class="author-info">
+                                             <h4>Ananya Gupta</h4>
+                                             <p>Working Professional</p>
+                                             <div class="testimonial-rating">
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <span>5/5</span>
+                                             </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+                             
+                             <!-- Testimonial 4 -->
+                             <div class="swiper-slide">
+                                 <div class="testimonial-card">
+                                     <div class="testimonial-content">
+                                         <p>The online doctor consultation saved me during lockdown when I couldn't visit a clinic. The doctor was very professional and my prescription was ready in minutes. The medicines were delivered the next day. This service is a blessing for senior citizens like me who find it difficult to go out.</p>
+                                     </div>
+                                     <div class="testimonial-author">
+                                         <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Arun Mehta" class="author-img">
+                                         <div class="author-info">
+                                             <h4>Arun Mehta</h4>
+                                             <p>Senior Citizen</p>
+                                             <div class="testimonial-rating">
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <i class="fas fa-star"></i>
+                                                 <span>5/5</span>
+                                             </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                         <div class="swiper-pagination"></div>
+                     </div>
+                 </div>
+             </section>
+         </div>
+     
+         <!-- Footer -->
+         <footer class="footer">
+             <div class="footer-content">
+                 <!-- Company Column -->
+                 <div class="footer-column">
+                     <h3>COMPANY</h3>
+                     <ul>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> About Bloom HealthCare</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Customers Review</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                     </ul>
+                 </div>
+                 
+                 <!-- Policies Column -->
+                 <div class="footer-column">
+                     <h3>OUR POLICIES</h3>
+                     <ul>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Terms and Conditions</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                         
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping and Delivery Policy</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Return, Refund and Cancellation Policy</a></li>
+                     </ul>
+                 </div>
+                 
+                 <!-- Services Column -->
+                 <div class="footer-column">
+                     <h3>SERVICES</h3>
+                     <ul>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Online Doctor Consultation</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Medicine Delivery</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Health Packages</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Lab Tests at Home</a></li>
+                         <li><a href="#"><i class="fas fa-chevron-right"></i> Health Records</a></li>
+                     </ul>
+                 </div>
+                 
+                 <!-- Contact Column -->
+                 <div class="footer-column">
+                     <h3>CONTACT US</h3>
+                     <ul>
+                         <li><a href="#"><i class="fas fa-phone-alt"></i> +91 9876543210</a></li>
+                         <li><a href="#"><i class="fas fa-envelope"></i> support@bloomhealthcare.com</a></li>
+                         <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Health Street, Mumbai, India</a></li>
+                     </ul>
+                     
+                     <div class="social-links">
+                         <a href="#"><i class="fab fa-facebook-f"></i></a>
+                         <a href="#"><i class="fab fa-twitter"></i></a>
+                         <a href="#"><i class="fab fa-instagram"></i></a>
+                         <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                         <a href="#"><i class="fab fa-youtube"></i></a>
+                     </div>
+                 </div>
+             </div>
+             
+             <!-- Payment Partners -->
+             <div class="payment-partners">
+                 <h3>We Accept</h3>
+                 <div class="payment-icons">
+                     <img src="https://img.icons8.com/color/48/000000/google-pay.png" alt="Google Pay">
+                     <img src="https://img.icons8.com/color/48/000000/phonepe.png" alt="PhonePe">
+                     <img src="https://img.icons8.com/color/48/000000/paytm.png" alt="Paytm">
+                     <img src="https://img.icons8.com/color/48/000000/rupay.png" alt="RuPay">
+                     <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+                     
+                 </div>
+             </div>
+             
+             <!-- Copyright -->
+             <div class="copyright">
+                 <p>&copy; 2023 Bloom Healthcare. All Rights Reserved.</p>
+             </div>
+         </footer>
+     
+         <!-- Scripts -->
+         <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+         <!-- <script>
+             // Mobile Menu Toggle
+             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+             const headbar = document.getElementById('headbar');
+             
+             mobileMenuBtn.addEventListener('click', () => {
+                 headbar.classList.toggle('active');
+                 mobileMenuBtn.innerHTML = headbar.classList.contains('active') ? 
+                     '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+             });
+             
+             // Header Scroll Effect
+             const header = document.getElementById('header');
+             window.addEventListener('scroll', () => {
+                 if (window.scrollY > 50) {
+                     header.classList.add('scrolled');
+                 } else {
+                     header.classList.remove('scrolled');
+                 }
+             });
+             
+             // Initialize Featured Products Swiper
+             const featuredSwiper = new Swiper('.featuredSwiper', {
+                 slidesPerView: 1,
+                 spaceBetween: 20,
+                 loop: true,
+                 pagination: {
+                     el: '.swiper-pagination',
+                     clickable: true,
+                 },
+                 breakpoints: {
+                     640: {
+                         slidesPerView: 2,
+                     },
+                     992: {
+                         slidesPerView: 3,
+                     },
+                     1200: {
+                         slidesPerView: 4,
+                     }
+                 }
+             });
+             
+             // Initialize Testimonial Swiper
+             const testimonialSwiper = new Swiper('.testimonial-slider', {
+                 slidesPerView: 1,
+                 spaceBetween: 30,
+                 loop: true,
+                 pagination: {
+                     el: '.swiper-pagination',
+                     clickable: true,
+                 },
+                 navigation: {
+                     nextEl: '.testimonial-next',
+                     prevEl: '.testimonial-prev',
+                 },
+                 breakpoints: {
+                     768: {
+                         slidesPerView: 2,
+                     },
+                     1024: {
+                         slidesPerView: 3,
+                     }
+                 }
+             });
+             
+             // Smooth scrolling for anchor links
+             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                 anchor.addEventListener('click', function(e) {
+                     e.preventDefault();
+                     
+                     const targetId = this.getAttribute('href');
+                     if (targetId === '#') return;
+                     
+                     const targetElement = document.querySelector(targetId);
+                     if (targetElement) {
+                         window.scrollTo({
+                             top: targetElement.offsetTop - 80,
+                             behavior: 'smooth'
+                         });
+                         
+                         // Close mobile menu if open
+                         if (headbar.classList.contains('active')) {
+                             headbar.classList.remove('active');
+                             mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                         }
+                     }
+                 });
+             });
+         </script> -->
+     </body>
+     </html>

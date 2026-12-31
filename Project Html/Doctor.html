@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Healthcare</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+    
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 51%, #2989d8 100%);
+            padding: 1rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+    
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+    
+        .logo:hover {
+            transform: scale(1.05);
+        }
+    
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+    
+        .name {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+    
+        .headbar {
+            display: flex;
+            gap: 1.5rem;
+        }
+    
+        .headbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+    
+        .headbar a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #fff;
+            transition: width 0.3s ease;
+        }
+    
+        .headbar a:hover::after {
+            width: 100%;
+        }
+    
+        .headbar a:hover {
+            transform: translateY(-2px);
+        }
+        .dropbtn {
+            background-color: transparent;
+            color: white;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+    
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            overflow: hidden;
+            top: 100%;
+            left: 0;
+        }
+        
+        
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+        }
+        
+        
+        .dropdown-content a:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+
+        .dropdown:hover .dropbtn i {
+            transform: rotate(180deg);
+        }
+        
+        
+        .dropbtn i {
+            transition: transform 0.3s;
+            font-size: 12px;
+        }
+        
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    
+    
+        .menubtn button {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+        }
+    
+        .menubtn button:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 107, 0.4);
+        }
+    
+        /* Container Styles */
+        .container {
+            padding: 3rem 5%;
+            animation: fadeIn 1s ease;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+    
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    
+        .heading {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    
+        .heading::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2989d8, #1e5799);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+    
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ccc, transparent);
+            margin: 2rem auto;
+            max-width: 80%;
+        }
+    
+        /* Improved Box Container with 4 columns */
+        .box-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+    
+        .box {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+    
+        .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+    
+        .box-img-container {
+            height: 200px;
+            overflow: hidden;
+        }
+    
+        .box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+    
+        .box:hover img {
+            transform: scale(1.05);
+        }
+    
+        .box-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+    
+        .box h1 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #2c3e50;
+        }
+    
+        .box p {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+    
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.3rem;
+            background: linear-gradient(135deg, #2989d8, #1e5799);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(41, 137, 216, 0.3);
+            text-align: center;
+            align-self: flex-start;
+            margin-top: auto;
+        }
+    
+        .btn:hover {
+            background: linear-gradient(135deg, #1e5799, #2989d8);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(41, 137, 216, 0.4);
+        }
+    
+        /* Services Section */
+        .services-container {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 3rem 5%;
+            margin: 3rem 0;
+        }
+    
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+    
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+    
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    
+        .service-icon {
+            font-size: 3rem;
+            color: #2989d8;
+            margin-bottom: 1.5rem;
+        }
+    
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+    
+        .service-card p {
+            color: #7f8c8d;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+    
+        
+    
+        
+        @media (max-width: 1200px) {
+            .box-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .box-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+    
+            .headbar {
+                margin: 1rem 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+    
+            .box-container, .services-grid {
+                grid-template-columns: 1fr;
+            }
+    
+            .footer {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+    
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        } 
+
+       
+    /* Footer Styles */
+    .footer {
+        background: linear-gradient(135deg, #2c3e50, #34495e);
+        color: #ffffff;
+        padding: 4rem 0 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin-top: 4rem;
+    }
+    
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+    
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        margin-bottom: 3rem;
+    }
+    
+    .footer-column {
+        padding: 0 1rem;
+    }
+    
+    .footer-heading {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 10px;
+        color: #4fc3f7;
+    }
+    
+    .footer-heading::after {
+        content: '';
+        position: absolute;
+        width: 50px;
+        height: 3px;
+        background: #4fc3f7;
+        bottom: 0;
+        left: 0;
+        border-radius: 3px;
+    }
+    
+    .footer-links {
+        list-style: none;
+    }
+    
+    .footer-links li {
+        margin-bottom: 0.8rem;
+    }
+    
+    .footer-link {
+        color: #b0bec5;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+        font-size: 0.95rem;
+    }
+    
+    .footer-link:hover {
+        color: #4fc3f7;
+        transform: translateX(5px);
+    }
+    
+   
+    .footer-social {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .social-icons {
+        display: flex;
+        gap: 1rem;
+    }
+    
+    .social-icon {
+        color: #b0bec5;
+        background: rgba(255, 255, 255, 0.1);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+        color: #ffffff;
+        background: #4fc3f7;
+        transform: translateY(-3px);
+    }
+    
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .contact-info p {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #b0bec5;
+        font-size: 0.9rem;
+    }
+    
+    .contact-info i {
+        color: #4fc3f7;
+        width: 20px;
+    }
+    
+    
+    
+    /* Footer Bottom */
+    .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 2rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .payment-partners {
+        text-align: center;
+    }
+    
+    .payment-partners h4 {
+        color: #b0bec5;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .payment-icons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    .payment-icons img {
+        height: 30px;
+        filter: grayscale(100%) brightness(1.5);
+        transition: all 0.3s ease;
+    }
+    
+    .payment-icons img:hover {
+        filter: none;
+        transform: scale(1.1);
+    }
+    
+    .copyright {
+        text-align: center;
+        color: #b0bec5;
+        font-size: 0.9rem;
+    }
+    
+    .legal-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 0.8rem;
+    }
+    
+    .legal-links a {
+        color: #b0bec5;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+    }
+    
+    .legal-links a:hover {
+        color: #4fc3f7;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .footer-column {
+            padding: 0;
+        }
+        
+        .footer-heading::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .footer-social {
+            align-items: center;
+            text-align: center;
+        }
+        
+        .social-icons {
+            justify-content: center;
+        }
+        
+        .contact-info {
+            align-items: center;
+        }
+        
+       
+    }
+</style>
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="../images/Bloom Logo1.png" alt="Medical Logo">
+        </a>
+        <span class="name">Bloom Healthcare</span>
+        <nav class="headbar">
+            <a href="../Project Html/Home.html">Home</a>
+            <!-- <a href="../Project Html/Categories.html">Categories</a> -->
+            <div class="dropdown">
+                <button class="dropbtn">Categories 
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="../Project Html/Doctor.html">Doctor</a>
+                    <a href="../Project Html/Medicine.html">Medicine</a>
+                    <a href="../Project Html/Lab.html">Tests</a>
+                </div>
+            </div>
+            <a href="../Project Html/signup.html">Sign Up</a>
+            <a href="../Project Html/Login.html">Login</a>
+            <a href="../Project Html/Service.html">Service</a>
+            <a href="../Project Html/AboutUs.html">About</a>
+        </nav>
+        <div class="menubtn">
+            <button>Helpline</button>
+        </div>
+    </header>
+    
+    <section class="container">
+        <h1 class="heading">TOP SPECIALISTS</h1>
+        <hr>
+        <div class="box-container">
+            <div class="box">
+                <div class="box-img-container">
+                    <img src="../images/Derma1.jpg" alt="Nephrology Specialist">
+                </div>
+                <div class="box-content">
+                    <h1>Nephrology</h1>
+                    <p>Specialists for kidney-related disorders including chronic kidney disease, kidney stones, and hypertension-related kidney issues.</p>
+                    <a href="#" class="btn">Read More...</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-container">
+                    <img src="../images/Derma2.jpg" alt="Endocrinology Specialist">
+                </div>
+                <div class="box-content">
+                    <h1>Endocrinology</h1>
+                    <p>Specialists for hormonal imbalances, diabetes, thyroid disorders, and metabolic conditions.</p>
+                    <a href="#" class="btn">Read More...</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-container">
+                    <img src="../images/Derma3.jpg" alt="Oncology Specialist">
+                </div>
+                <div class="box-content">
+                    <h1>Oncology</h1>
+                    <p>Specialists for cancer treatment including chemotherapy, radiation therapy, and surgical oncology.</p>
+                    <a href="#" class="btn">Read More...</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-container">
+                    <img src="../images/Derma4.jpg" alt="Pulmonology Specialist">
+                </div>
+                <div class="box-content">
+                    <h1>Pulmonology</h1>
+                    <p>Specialists for lung and respiratory diseases including asthma, COPD, and sleep apnea.</p>
+                    <a href="#" class="btn">Read More...</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container">
+        <h1 class="heading">OTHER SPECIALISTS</h1>
+        <hr>
+        <div class="box-container">
+            <div class="box">
+                <div class="box-img-container">
+                    <img src="../images/Doctor11.jpg" alt="Physiotherapist">
+                </div>
+                <div class="box-content">
+                    <h1>Physiotherapist</h1>
+                    <p>Specialists for improving physical fitness, rehabilitation after injuries, and managing chronic pain.</p>
+                    <a href="#" class="btn">Read More...</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-container">
+                    <img src="../images/Doctor12.jpg" alt="Radiologist">
+                </div>
+                <div class="box-content">
+                    <h1>Radiologist</h1>
+                    <p>Specializes in diagnosing and treating diseases using medical imaging techniques like X-rays, CT scans, and MRIs.</p>
+                    <a href="#" class="btn">Read More...</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-container">
+                    <img src="../images/Doctor2.jpg" alt="Gynaecologist">
+                </div>
+                <div class="box-content">
+                    <h1>Gynaecology</h1>
+                    <p>Specializes in the health of the female reproductive system including pregnancy, fertility, and menstrual disorders.</p>
+                    <a href="#" class="btn">Read More...</a>
+                </div>
+            </div>
+            <div class="box">
+                <div class="box-img-container">
+                    <img src="../images/Doctor13.jpg" alt="Urologist">
+                </div>
+                <div class="box-content">
+                    <h1>Urology</h1>
+                    <p>Specialists for urinary tract disorders in men and women, and male reproductive health issues.</p>
+                    <a href="#" class="btn">Read More...</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- New Services Section -->
+    <section class="services-container">
+        <div class="container">
+            <h1 class="heading">OUR SERVICES</h1>
+            <hr>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Online Appointments</h3>
+                    <p>Book consultations with specialists at your convenience with our easy online scheduling system.</p>
+                    <a href="#" class="btn">Schedule Now</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Telemedicine</h3>
+                    <p>Virtual consultations with healthcare providers from the comfort of your home.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Diagnostic Tests</h3>
+                    <p>Comprehensive lab tests with quick results and expert interpretation.</p>
+                    <a href="#" class="btn">View Tests</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3>Pharmacy</h3>
+                    <p>Get your medications delivered to your doorstep with our online pharmacy service.</p>
+                    <a href="#" class="btn">Order Now</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Health Checkups</h3>
+                    <p>Comprehensive health packages tailored to your age and medical history.</p>
+                    <a href="#" class="btn">View Packages</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3>Emergency Care</h3>
+                    <p>24/7 emergency services with rapid response times and expert care.</p>
+                    <a href="#" class="btn">Emergency Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                
+                <div class="footer-column">
+                    <h3 class="footer-heading">COMPANY</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">About Bloom HealthCare</a></li>
+                        <li><a href="#" class="footer-link">Customer Reviews</a></li>
+                        <li><a href="#" class="footer-link">Careers</a></li>
+                        <li><a href="#" class="footer-link">Press</a></li>
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                
+                <div class="footer-column">
+                    <h3 class="footer-heading">POLICIES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">HIPAA Compliance</a></li>
+                        <li><a href="#" class="footer-link">Payment Policy</a></li>
+                        <li><a href="#" class="footer-link">Cancellation Policy</a></li>
+                    </ul>
+                </div>
+                
+                
+                <div class="footer-column">
+                    <h3 class="footer-heading">SERVICES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Online Consultations</a></li>
+                        <li><a href="#" class="footer-link">Emergency Care</a></li>
+                        <li><a href="#" class="footer-link">Diagnostic Tests</a></li>
+                        <li><a href="#" class="footer-link">Health Packages</a></li>
+                        <li><a href="#" class="footer-link">Medication Delivery</a></li>
+                    </ul>
+                </div>
+                
+                
+                <div class="footer-column footer-social">
+                    <h3 class="footer-heading">CONNECT WITH US</h3>
+                    <div class="social-icons">
+                         <!-- <ul>
+                
+                            <li><a href="#">Facebook</a></li>
+                            <li><a href="#">Twitter</a></li>
+                            <li><a href="#">LinkedIn</a></li>
+                            <li><a href="#">Instagram</a></li>
+                            
+                        </ul>  
+                         -->
+                        <img src="../images/facebook.png" alt="Facebook" style="height: 35px; ">
+                        <img src="../images/Instagram.png" alt="Instagram"  style="height: 35px;">
+                        <img src="../images/Linkedin.png" alt="LinkedIn"  style="height: 35px;">
+                        <img src="https://img.icons8.com/?size=160&id=k4jADXhS5U1t&format=png" alt="TeleGram"  style="height: 35px;">
+                        <img src="https://img.icons8.com/?size=100&id=phOKFKYpe00C&format=png" alt="Twitter"  style="height: 35px;">
+                        <img src="https://img.icons8.com/?size=100&id=AS2a6aA9BwK3&format=png" alt="Threads"  style="height: 35px;">
+                    </div> 
+
+                    
+                    
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone-alt"></i> +1 (800) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> info@bloomhealthcare.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Medical Drive, Health City, HC 12345</p>
+                    </div>
+                    
+                    
+                </div>
+            </div>
+            
+            
+            <div class="footer-bottom">
+                <div class="payment-partners">
+                    <h4>We Accept:</h4>
+                     <div class="payment-icons" style="text-align: center; padding: 20px;">
+                        <img src="https://img.icons8.com/?size=96&id=d3FdjviJ7gNe&format=png" alt="Google Pay">
+                        <img src="../images/PhonePe.png" alt="PhonePe">
+                        <img src="https://img.icons8.com/?size=96&id=68067&format=png" alt="Paytm">
+                        <img src="../images/Rupay.png" alt="RuPay">
+                        <img src="../images/Mastercard.png" alt="Mastercard">
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 Bloom Healthcare. All rights reserved.</p>
+                    <div class="legal-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Use</a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
